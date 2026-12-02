@@ -1,0 +1,9 @@
+{
+  "name": "Oslera Medical Flashcards",
+  "short_name": "Oslera",
+  "description": "Platform belajar kedokteran berbasis flashcard dan spaced repetition FSRS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0d9488"
+}
