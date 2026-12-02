@@ -437,4 +437,124 @@ export default function OsleraApp() {
                     </button>
                     <button
                       onClick={() => handleRateCard(Rating.Good)}
-                    
+                      className="py-2.5 px-1 rounded-2xl bg-teal-50 hover:bg-teal-100 border border-teal-200/80 text-teal-800 flex flex-col items-center transition active:scale-95"
+                    >
+                      <span className="text-xs font-bold">Good</span>
+                      <span className="font-mono text-[10px] opacity-80 mt-0.5">{previews?.good}</span>
+                    </button>
+                    <button
+                      onClick={() => handleRateCard(Rating.Easy)}
+                      className="py-2.5 px-1 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-800 flex flex-col items-center transition active:scale-95"
+                    >
+                      <span className="text-xs font-bold">Easy</span>
+                      <span className="font-mono text-[10px] opacity-80 mt-0.5">{previews?.easy}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <nav className="grid grid-cols-4 border-t border-slate-200/80 bg-white/95 backdrop-blur-md py-2 px-1.5 sticky bottom-0 z-20">
+        <button
+          onClick={() => {
+            setActiveTab('study');
+            setCurrentIndex(0);
+            setIsFlipped(false);
+          }}
+          className={`flex flex-col items-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
+            activeTab === 'study' ? 'text-teal-700 bg-teal-50/80' : 'text-slate-400 hover:text-slate-600'
+          }`}
+        >
+          <BookOpen className="w-5 h-5 mb-0.5" />
+          <span>Study</span>
+        </button>
+
+        <button
+          onClick={() => {
+            setActiveTab('practice');
+            setCurrentIndex(0);
+            setIsFlipped(false);
+          }}
+          className={`flex flex-col items-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
+            activeTab === 'practice' ? 'text-teal-700 bg-teal-50/80' : 'text-slate-400 hover:text-slate-600'
+          }`}
+        >
+          <Sparkles className="w-5 h-5 mb-0.5" />
+          <span>Practice</span>
+        </button>
+
+        <button
+          onClick={() => {
+            setActiveTab('bookmarks');
+            setCurrentIndex(0);
+            setIsFlipped(false);
+          }}
+          className={`flex flex-col items-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
+            activeTab === 'bookmarks' ? 'text-teal-700 bg-teal-50/80' : 'text-slate-400 hover:text-slate-600'
+          }`}
+        >
+          <Bookmark className="w-5 h-5 mb-0.5" />
+          <span>Saved</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('admin')}
+          className={`flex flex-col items-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
+            activeTab === 'admin' ? 'text-teal-700 bg-teal-50/80' : 'text-slate-400 hover:text-slate-600'
+          }`}
+        >
+          <BarChart3 className="w-5 h-5 mb-0.5" />
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      {showUpgradeModal && (
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4 z-50 animate-fadeSlideUp">
+          <div className="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                Oslera Pro Preview
+              </span>
+              <button
+                onClick={() => setShowUpgradeModal(false)}
+                className="p-1.5 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <h3 className="font-bold text-lg text-slate-900">
+              Buka Semua Dek & Fitur FSRS
+            </h3>
+            <p className="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+              Simulasi alur langganan, trial, dan webhook payment gateway (Midtrans / Xendit).
+            </p>
+
+            <div className="p-3.5 rounded-2xl border-2 border-teal-600/80 bg-teal-50/40 mb-4">
+              <div className="flex justify-between items-center">
+                <span className="font-bold text-sm text-slate-900">Batch UKMPPD (3 Bulan)</span>
+                <span className="font-mono font-bold text-teal-700 text-sm">Rp 149rb</span>
+              </div>
+              <p className="text-[11px] text-slate-500 mt-1">
+                Termasuk 7-day free trial & statistik retensi lengkap
+              </p>
+            </div>
+
+            <button
+              onClick={() => {
+                setIsProUser(true);
+                setShowUpgradeModal(false);
+              }}
+              className="w-full py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.99]"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Aktifkan Simulasi Pro</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
